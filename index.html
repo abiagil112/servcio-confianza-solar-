@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Confianza Solar — Tu guía esencial de protección</title>
+  <meta name="description" content="Confianza Solar - Plataforma educativa y comparador de protectores solares." />
+  
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" 
+    integrity="sha256-sA+2YGmM6EBxShxlJbN85pAU98Xu28/2eK/ZIrMZHnM=" crossorigin=""/>
+  
+  <style>
+    :root{
+      --bg:#FBF7F3; --card:#FFF; --accent:#F6A623; --dark:#102A43; --muted:#6B7280;
+      --soft:#F6E9DA; --info:#D9EEF7; --radius:14px; --container:1100px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--dark);line-height:1.45}
+    .wrap{max-width:var(--container);margin:36px auto;padding:0 20px}
+    header{display:flex;align-items:center;gap:18px}
+    nav{margin-left:auto}
+    nav a{color:var(--dark);text-decoration:none;margin-left:18px;font-weight:600}
+    .logo-svg{width:140px;height:auto}
+    .hero{
+      background:linear-gradient(90deg, rgba(246,234,218,0.7), rgba(217,238,247,0.35));
+      border-radius:18px;padding:28px;margin-top:22px;display:grid;grid-template-columns:1fr 340px;gap:22px;align-items:center;
+    }
+    .hero h1{margin:0;font-size:30px;color:var(--dark)}
+    .hero p{color:var(--muted);margin-top:8px}
+    .card{background:var(--card);padding:20px;border-radius:12px;box-shadow:0 6px 16px rgba(16,42,67,0.06)}
+    .two-col{display:grid;grid-template-columns:1fr 380px;gap:28px;margin-top:28px}
+    h2{margin:6px 0 12px;font-size:22px}
+    /* Comparador */
+    .filters{display:flex;gap:12px;padding:12px;border-radius:10px;border:1px solid #e6e6e6;background:#fff}
+    select{padding:10px;border-radius:8px;border:1px solid #ddd}
+    .products{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:12px}
+    .product{padding:12px;border-radius:10px;border:1px solid #ececec;background:#fff}
+    .btn{background:var(--accent);color:white;padding:10px 14px;border-radius:10px;border:0;cursor:pointer;font-weight:700}
+    /* Mapa */
+    #mapid{height:320px;border-radius:12px;overflow:hidden}
+    footer{margin:40px 0 80px;color:var(--muted);text-align:center}
+    /* Responsive */
+    @media (max-width:900px){.two-col, .hero{grid-template-columns:1fr}nav{display:none}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <!-- Logo SVG inline -->
+      <svg class="logo-svg" viewBox="0 0 300 80" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#F6A623"/>
+            <stop offset="100%" stop-color="#F39A0D"/>
+          </linearGradient>
+        </defs>
+        <circle cx="50" cy="40" r="25" fill="url(#grad1)" />
+        <circle cx="50" cy="40" r="12" fill="#D9EEF7"/>
+        <text x="90" y="48" font-family="Inter, sans-serif" font-size="28" fill="#102A43" font-weight="700">Confianza Solar</text>
+      </svg>
+      <nav>
+        <a href="#educacion">Educación</a>
+        <a href="#comparador">Comparador</a>
+        <a href="#mapa">Puntos de venta</a>
+      </nav>
+    </header>
+
+    <section class="hero" id="educacion">
+      <div>
+        <h1>Tu Guía Esencial de Protección Solar</h1>
+        <p>Aprende por qué usar protector solar diariamente y cómo elegir el más adecuado.</p>
+        <div class="card" style="margin-top:12px">
+          <strong>Beneficios</strong>
+          <ul>
+            <li>Previene envejecimiento y manchas</li>
+            <li>Reduce riesgo de cáncer de piel</li>
+            <li>Protege contra quemaduras</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card">
+        <img src="https://via.placeholder.com/300x180.png?text=Proteccion+Solar" style="width:100%;border-radius:10px" alt="">
+      </div>
+    </section>
+
+    <main class="two-col">
+      <section>
+        <!-- Comparador -->
+        <div class="card" id="comparador">
+          <h2>Comparador de productos</h2>
+          <div class="filters">
+            <select id="filter-skin">
+              <option value="">Tipo de piel</option>
+              <option value="seca">Seca</option>
+              <option value="mixta">Mixta</option>
+              <option value="grasa">Grasa</option>
+              <option value="sensible">Sensible</option>
+            </select>
+            <select id="filter-spf">
+              <option value="">SPF</option>
+              <option value="30">30</option>
+              <option value="50">50</option>
+              <option value="70">70</option>
+            </select>
+          </div>
+          <div class="products" id="products"></div>
+        </div>
+      </section>
+
+      <aside>
+        <!-- Mapa -->
+        <div class="card" id="mapa">
+          <h3>Mapa de puntos de venta</h3>
+          <div id="mapid"></div>
+        </div>
+      </aside>
+    </main>
+
+    <footer>
+      <small>© 2025 Confianza Solar — Prototipo educativo</small>
+    </footer>
+  </div>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" 
+    integrity="sha256-oH+aXiYk3RGlGkw++Dh0cN/BPH7yPv2kmkN9ZtAxUXs=" crossorigin=""></script>
+
+  <script>
+    // Productos ejemplo
+    const PRODUCTS = [
+      {name:"SolarCare FPS 50", skin:["seca","mixta","sensible"], spf:50},
+      {name:"MineralShield FPS 30", skin:["sensible","mixta"], spf:30},
+      {name:"SunBlock Pro FPS 70", skin:["grasa","mixta"], spf:70}
+    ];
+    const productsEl = document.getElementById('products');
+    function renderProducts(list){
+      productsEl.innerHTML = '';
+      list.forEach(p=>{
+        productsEl.innerHTML += `<div class="product"><h3>${p.name}</h3><p>SPF ${p.spf}</p></div>`;
+      });
+    }
+    renderProducts(PRODUCTS);
+
+    // Mapa Leaflet
+    const map = L.map('mapid').setView([-4.0239, -79.2055], 13);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(map);
+    const stores = [
+      {name:"Dermatológika", coords:[-4.0239, -79.2055]},
+      {name:"Dra. Janeth Arévalo", coords:[-4.0075, -79.21]},
+      {name:"Dermipiel", coords:[-4.010, -79.22]},
+      {name:"Dra. Audrey Santana", coords:[-4.0105, -79.212]}
+    ];
+    stores.forEach(s=>{
+      L.marker(s.coords).addTo(map).bindPopup(`<strong>${s.name}</strong>`);
+    });
+  </script>
+</body>
+</html>
